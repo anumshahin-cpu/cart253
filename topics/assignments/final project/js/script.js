@@ -112,19 +112,19 @@ async function setup() {
     soobin = createMember(32 * 9, 32 * 11, "#303c44");
 
 
-    // experimenting with yeonjun first
-    let w = int(yeonjunSpriteSheet.width / 10); //sprite width
-    let h = int(yeonjunSpriteSheet.height / 2); // sprite height
+    // // experimenting with yeonjun first
+    // let w = int(yeonjunSpriteSheet.width / 10); //sprite width
+    // let h = int(yeonjunSpriteSheet.height / 2); // sprite height
 
-    for (let j = 0; j < 2; j++) {
-        yeonjunSprites[j] = [];
-        for (let i = 0; i < 5; i++) {
-            yeonjunSprites[j][i] = yeonjunSpriteSheet.get(i * w, j * h, w, h);
-        }
-    }
+    // for (let j = 0; j < 2; j++) {
+    //     yeonjunSprites[j] = [];
+    //     for (let i = 0; i < 5; i++) {
+    //         yeonjunSprites[j][i] = yeonjunSpriteSheet.get(i * w, j * h, w, h);
+    //     }
+    // }
 
 
-    imageMode(CENTER);
+    // imageMode(CENTER);
 
 }
 
@@ -154,6 +154,22 @@ function draw() {
     fill(yeonjun.fill);
     rect(yeonjun.x, yeonjun.y, tileSize);
     pop();
+
+    // // drawing yeonjun again but with sprites this time hopefully probably please work
+
+    // if (directionYJ >= 0 && directionYJ <= 3) {
+    //     rows = directionYJ;
+    //     columns = stepYJ % 2;
+    // } else if (directionYJ >= 4 && directionYJ <= 5) {
+    //     rows = directionYJ - 1;
+    //     columns = 3 + (stepYJ % 3);
+    // }
+
+    // image(yeonjunSprites[rows][columns], yeonjun.x, yeonjun.y);
+
+    // if (frameCount % frameDelay === 0) {
+    //     stepYJ = (stepYJ + 1) % 3;
+    // }
 
 
     // draw the characters
