@@ -14,9 +14,12 @@
 
 const tileSize = 32;
 
+// // make the other members invisible?
+// let visible = false
+
 // world dimensions
-const rows = 20;
-const columns = 20;
+const rows = 22;
+const columns = 22;
 
 const backgroundColour = "#203244";
 
@@ -38,43 +41,7 @@ const yeonjun = {
     fill: "#cbe0f3",
 };
 
-// const taehyun = {
-//     // position and size
-//     x: 32 * 5,
-//     y: 32 * 4,
-//     size: tileSize,
-//     // colour
-//     fill: "#146481",
-//     // status: "alone"
-// }
 
-// const beomgyu = {
-//     // position and size
-//     x: 32 * 18,
-//     y: 32 * 9,
-//     size: tileSize,
-//     // colour
-//     fill: "#689ac0",
-//     // status: "alone"
-// }
-
-// const hueningkai = {
-//     // position and size
-//     x: 32 * 2,
-//     y: 32 * 15,
-//     size: tileSize,
-//     // colour
-//     fill: "#d4eaf6",
-// }
-
-// const soobin = {
-//     // position and size
-//     x: 32 * 9,
-//     y: 32 * 11,
-//     size: tileSize,
-//     // colour
-//     fill: "#303c44",
-// }
 
 const party = [yeonjun]
 
