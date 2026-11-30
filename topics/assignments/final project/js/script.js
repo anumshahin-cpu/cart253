@@ -29,6 +29,26 @@ let hueningkaiSprites = [];
 let soobinSpriteSheet;
 let soobinSprites = [];
 
+// movement? even though i already have it?
+let directionYJ = 0;
+let stepYJ = 0;
+
+let directionTH = 0;
+let stepTH = 0;
+
+let directionBG = 0;
+let stepBG = 0;
+
+let directionHNK = 0;
+let stepHNK = 0;
+
+let directionSB = 0;
+let stepSB = 0;
+
+let x1, y1;
+let speed = 2;
+let frameDelay = 6;
+
 
 // tile size to determine how movement works
 
@@ -67,7 +87,14 @@ const party = [yeonjun]
 
 // add sound
 async function preload() {
-    backgroundMusic = await loadSound("./assets/sounds/song-of-the-stars.wav")
+    backgroundMusic = await loadSound("./assets/sounds/song-of-the-stars.wav");
+
+    // loading spritesheets
+    yeonjunSpriteSheet = loadImage("./assets/images/yeonjun-spritesheet.png");
+    taehyunSpriteSheet = loadImage("./assets/images/taehyun-spritesheet.png");
+    beomgyuSpriteSheet = loadImage("./assets/images/beomgyu-spritesheet.png");
+    hueningkaiSpriteSheet = loadImage("./assets/images/hueningkai-spritesheet.png");
+    soobinSpriteSheet = loadImage("./assets/images/soobin-spritesheet.png");
 }
 
 /**
