@@ -90,11 +90,11 @@ async function preload() {
     backgroundMusic = await loadSound("./assets/sounds/song-of-the-stars.wav");
 
     // loading spritesheets
-    yeonjunSpriteSheet = loadImage("./assets/images/yeonjun-spritesheet.png");
-    taehyunSpriteSheet = loadImage("./assets/images/taehyun-spritesheet.png");
-    beomgyuSpriteSheet = loadImage("./assets/images/beomgyu-spritesheet.png");
-    hueningkaiSpriteSheet = loadImage("./assets/images/hueningkai-spritesheet.png");
-    soobinSpriteSheet = loadImage("./assets/images/soobin-spritesheet.png");
+    yeonjunSpriteSheet = await loadImage("./assets/images/yeonjun-spritesheet.png");
+    taehyunSpriteSheet = await loadImage("./assets/images/taehyun-spritesheet.png");
+    beomgyuSpriteSheet = await loadImage("./assets/images/beomgyu-spritesheet.png");
+    hueningkaiSpriteSheet = await loadImage("./assets/images/hueningkai-spritesheet.png");
+    soobinSpriteSheet = await loadImage("./assets/images/soobin-spritesheet.png");
 }
 
 /**
@@ -122,6 +122,9 @@ async function setup() {
             yeonjunSprites[j][i] = yeonjunSpriteSheet.get(i * w, j * h, w, h);
         }
     }
+
+
+    imageMode(CENTER);
 
 }
 
