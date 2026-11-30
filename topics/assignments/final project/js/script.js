@@ -105,10 +105,23 @@ async function setup() {
     // play sound
     await preload();
 
+    // creating the members
     taehyun = createMember(32 * 5, 32 * 4, "#146481");
     beomgyu = createMember(32 * 18, 32 * 9, "#689ac0");
     hueningkai = createMember(32 * 2, 32 * 15, "#d4eaf6");
     soobin = createMember(32 * 9, 32 * 11, "#303c44");
+
+
+    // experimenting with yeonjun first
+    let w = int(yeonjunSpriteSheet.width / 10); //sprite width
+    let h = int(yeonjunSpriteSheet.height / 2); // sprite height
+
+    for (let j = 0; j < 2; j++) {
+        yeonjunSprites[j] = [];
+        for (let i = 0; i < 5; i++) {
+            yeonjunSprites[j][i] = yeonjunSpriteSheet.get(i * w, j * h, w, h);
+        }
+    }
 
 }
 
