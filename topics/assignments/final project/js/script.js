@@ -9,6 +9,26 @@
 
 "use strict";
 
+// yeonjun sprites
+let yeonjunSpriteSheet;
+let yeonjunSprites = [];
+
+// taehyun sprites
+let taehyunSpriteSheet;
+let taehyunSprites = [];
+
+// beomgyu sprites
+let beomgyuSpriteSheet;
+let beomgyuSprites = [];
+
+// huening kai sprites
+let hueningkaiSpriteSheet;
+let hueningkaiSprites = [];
+
+// soobin sprites
+let soobinSpriteSheet;
+let soobinSprites = [];
+
 
 // tile size to determine how movement works
 
