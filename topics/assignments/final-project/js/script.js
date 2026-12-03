@@ -299,7 +299,7 @@ function draw() {
 
     const overlap = dist((yeonjun.x, yeonjun.y, star.x, star.y) === 0);
     if (overlap) {
-        showDialog;
+        showDialog();
 
     }
 
