@@ -139,17 +139,17 @@ const dialog = [
     "The boys separated over time, and the star fell asleep.",
     "Several years passed, the boys had lost each other.",
     "When they met again, the star woke up.",
-    "Now we can be together again."
+    "Now, they can be together again."
 ];
 
 let dialogIndex = 0;
 
 // dialog box
 let box = {
-    x: 32 * 3,
-    y: 32 * 11,
-    width: 32 * 16,
-    height: 32 * 5,
+    x: 32 * 0,
+    y: 32 * 0,
+    width: 32 * 22,
+    height: 32 * 22,
     padding: 20,
     fontSize: 18,
     background: "#000000",
@@ -194,7 +194,7 @@ async function setup() {
     }
 
 
-    imageMode(CENTER);
+    // imageMode(CENTER);
 
 }
 
@@ -210,7 +210,7 @@ function draw() {
         push();
         noStroke();
         fill(star.fill);
-        circle(star.x, star.y, tileSize);
+        rect(star.x, star.y, tileSize);
         pop();
     }
 
@@ -307,6 +307,7 @@ function draw() {
 
 
 
+
 }
 
 
@@ -368,8 +369,7 @@ function showDialog() {
     // bg box
     push();
     fill(0);
-    stroke(255);
-    strokeWeight(3);
+    noStroke();
     rect(box.x, box.y, box.width, box.height);
     pop();
 
@@ -377,6 +377,7 @@ function showDialog() {
     push();
     fill(255);
     textSize(18);
+    textAlign(CENTER, CENTER)
     text(dialog[dialogIndex], box.x + box.padding, box.y + box.padding, box.width - 2 * box.padding, box.height - 2 * box.padding);
     pop();
 
