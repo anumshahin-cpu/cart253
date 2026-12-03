@@ -132,17 +132,17 @@ const star = {
 }
 
 // text for after the star is found
-const dialogue = [
+const dialog = [
     "This story is about five boys and a star.",
     "The boys and the star made a promise.",
     "They promised to meet again even if they separated.",
     "The boys separated over time, and the star fell asleep.",
     "Several years passed, the boys had lost each other.",
     "When they met again, the star woke up.",
-    "Now we can be happy again."
+    "Now we can be together again."
 ];
 
-let lyricsIndex = 0;
+let dialogIndex = 0;
 
 // dialog box
 let box = {
@@ -152,6 +152,7 @@ let box = {
     height: 32 * 5,
     padding: 20,
     fontSize: 18,
+    background: "#000000",
 }
 
 
@@ -203,6 +204,16 @@ async function setup() {
 function draw() {
     background(backgroundColour);
 
+    // the star
+
+    if (star.visible) {
+        push();
+        noStroke();
+        fill(star.fill);
+        circle(star.x, star.y, tileSize * 2);
+        pop();
+    }
+
     // yeonjun
     push();
     noStroke();
@@ -244,15 +255,7 @@ function draw() {
         pop();
     }
 
-    // the star
 
-    if (star.visible) {
-        push();
-        noStroke();
-        fill(star.fill);
-        circle(star.x, star.y, tileSize * 3);
-        pop();
-    }
 
     // // drawing yeonjun again but with sprites this time hopefully probably please work
 
@@ -294,8 +297,9 @@ function draw() {
 
     // overlap time!
 
-    const d = dist(yeonjun.x, yeonjun.y, star.x, star.y);
+    const overlap = dist((yeonjun.x, yeonjun.y, star.x, star.y) === 0);
     if (overlap) {
+        showDialog;
 
     }
 
@@ -353,6 +357,28 @@ function keyPressed(event) {
 function mousePressed() {
     backgroundMusic.loop(true)
     backgroundMusic.play()
+
+    if (dialogIndex < dialog.length - 1) {
+        dialogIndex++;
+    }
 }
 
+
+function showDialog() {
+    // bg box
+    push();
+    fill(0);
+    stroke(255);
+    strokeWeight(3);
+    rect(box.x, box.y, box.width, box.height);
+    pop();
+
+    // dialog
+    push();
+    fill(255);
+    textSize(18);
+    text(dialog[dialogIndex], box.x + box.padding, box.y + box.padding, box.width - 2 * box.padding, box.height - 2 * box.padding);
+    pop();
+
+}
 
