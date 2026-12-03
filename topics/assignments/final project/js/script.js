@@ -119,6 +119,16 @@ const soobin = {
     visible: false,
 }
 
+const star = {
+    // position and size
+    x: 32 * 11,
+    y: 32 * 20,
+    size: tileSize,
+    //colour
+    fill: "#f8e72e",
+    visible: false,
+}
+
 
 
 const party = [yeonjun]
@@ -208,6 +218,16 @@ function draw() {
         pop();
     }
 
+    // the star
+
+    if (star.visible) {
+        push();
+        noStroke();
+        fill(star.fill);
+        circle(star.x, star.y, tileSize * 3);
+        pop();
+    }
+
     // // drawing yeonjun again but with sprites this time hopefully probably please work
 
     // if (directionYJ >= 0 && directionYJ <= 3) {
@@ -242,6 +262,7 @@ function draw() {
     }
     if (dist(yeonjun.x, yeonjun.y, soobin.x, soobin.y) === 0) {
         party.unshift(soobin);
+        star.visible = true;
     }
 
 
