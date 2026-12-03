@@ -9,6 +9,8 @@
 
 "use strict";
 
+let visible = false
+
 // yeonjun sprites
 let yeonjunSpriteSheet;
 let yeonjunSprites = [];
@@ -45,7 +47,7 @@ let stepHNK = 0;
 let directionSB = 0;
 let stepSB = 0;
 
-let x1, y1;
+// let x1, y1;
 let speed = 2;
 let frameDelay = 6;
 
@@ -53,9 +55,6 @@ let frameDelay = 6;
 // tile size to determine how movement works
 
 const tileSize = 32;
-
-// // make the other members invisible?
-// let visible = false
 
 // world dimensions
 const rows = 22;
@@ -65,11 +64,8 @@ const backgroundColour = "#203244";
 
 let backgroundMusic = undefined
 
-// add character variables
-let taehyun = undefined;
-let beomgyu = undefined;
-let hueningkai = undefined;
-let soobin = undefined;
+
+
 
 // the player
 const yeonjun = {
@@ -79,7 +75,49 @@ const yeonjun = {
     size: tileSize,
     // colour 
     fill: "#cbe0f3",
+    visible: true,
 };
+
+const taehyun = {
+    // position and size
+    x: 32 * 5,
+    y: 32 * 4,
+    size: tileSize,
+    // colour
+    fill: "#146481",
+    visible: true,
+
+}
+
+const beomgyu = {
+    // position and size
+    x: 32 * 18,
+    y: 32 * 9,
+    size: tileSize,
+    // colour
+    fill: "#689ac0",
+    visible: false,
+}
+
+const hueningkai = {
+    //position and size
+    x: 32 * 2,
+    y: 32 * 15,
+    size: tileSize,
+    // colour
+    fill: "#d4eaf6",
+    visible: false,
+}
+
+const soobin = {
+    // position and size
+    x: 32 * 9,
+    y: 32 * 11,
+    size: tileSize,
+    // colour
+    fill: "#303c44",
+    visible: false,
+}
 
 
 
@@ -105,43 +143,24 @@ async function setup() {
     // play sound
     await preload();
 
-    // creating the members
-    taehyun = createMember(32 * 5, 32 * 4, "#146481");
-    beomgyu = createMember(32 * 18, 32 * 9, "#689ac0");
-    hueningkai = createMember(32 * 2, 32 * 15, "#d4eaf6");
-    soobin = createMember(32 * 9, 32 * 11, "#303c44");
 
 
-    // // experimenting with yeonjun first
-    // let w = int(yeonjunSpriteSheet.width / 10); //sprite width
-    // let h = int(yeonjunSpriteSheet.height / 2); // sprite height
+    // experimenting with yeonjun first
+    let w = int(yeonjunSpriteSheet.width / 10); //sprite width
+    let h = int(yeonjunSpriteSheet.height / 2); // sprite height
 
-    // for (let j = 0; j < 2; j++) {
-    //     yeonjunSprites[j] = [];
-    //     for (let i = 0; i < 5; i++) {
-    //         yeonjunSprites[j][i] = yeonjunSpriteSheet.get(i * w, j * h, w, h);
-    //     }
-    // }
-
-
-    // imageMode(CENTER);
-
-}
-
-
-// okay let's try it as a function
-function createMember(x, y, memberColour) {
-    const member = {
-        // position and size
-        x: x,
-        y: y,
-        size: tileSize,
-        // colours
-        fill: memberColour,
+    for (let j = 0; j < 2; j++) {
+        yeonjunSprites[j] = [];
+        for (let i = 0; i < 5; i++) {
+            yeonjunSprites[j][i] = yeonjunSpriteSheet.get(i * w, j * h, w, h);
+        }
     }
 
-    return member
+
+    imageMode(CENTER);
+
 }
+
 /**
  * draw placeholder characters
 */
@@ -154,6 +173,40 @@ function draw() {
     fill(yeonjun.fill);
     rect(yeonjun.x, yeonjun.y, tileSize);
     pop();
+
+    // taehyun
+    push();
+    noStroke();
+    fill(taehyun.fill);
+    rect(taehyun.x, taehyun.y, tileSize);
+    pop();
+
+    // beomgyu
+    if (beomgyu.visible) {
+        push();
+        noStroke();
+        fill(beomgyu.fill);
+        rect(beomgyu.x, beomgyu.y, tileSize);
+        pop();
+    }
+
+    // huening kai
+    if (hueningkai.visible) {
+        push();
+        noStroke();
+        fill(hueningkai.fill);
+        rect(hueningkai.x, hueningkai.y, tileSize);
+        pop();
+    }
+
+    // soobin
+    if (soobin.visible) {
+        push();
+        noStroke();
+        fill(soobin.fill);
+        rect(soobin.x, soobin.y, tileSize);
+        pop();
+    }
 
     // // drawing yeonjun again but with sprites this time hopefully probably please work
 
@@ -172,46 +225,31 @@ function draw() {
     // }
 
 
-    // draw the characters
-
-    drawMember(taehyun);
-    drawMember(beomgyu);
-    drawMember(hueningkai);
-    drawMember(soobin);
 
 
     // add members to your party!
     if (dist(yeonjun.x, yeonjun.y, taehyun.x, taehyun.y) === 0) {
         party.unshift(taehyun);
+        beomgyu.visible = true;
     }
     if (dist(yeonjun.x, yeonjun.y, beomgyu.x, beomgyu.y) === 0) {
         party.unshift(beomgyu);
+        hueningkai.visible = true;
     }
     if (dist(yeonjun.x, yeonjun.y, hueningkai.x, hueningkai.y) === 0) {
         party.unshift(hueningkai);
+        soobin.visible = true;
     }
     if (dist(yeonjun.x, yeonjun.y, soobin.x, soobin.y) === 0) {
         party.unshift(soobin);
     }
 
-    // add members to your party!
-    // if (dist(yeonjun.x, yeonjun.y, member.x, member.y) === 0) {
-    //     party.unshift(member);
-    // }
 
 
 
 
 }
 
-function drawMember(_Member) {
-    // draws all the members
-    push();
-    noStroke();
-    fill(_Member.fill);
-    rect(_Member.x, _Member.y, tileSize);
-    pop();
-}
 
 // respond to a keypress
 function keyPressed(event) {
@@ -261,8 +299,3 @@ function mousePressed() {
     backgroundMusic.loop(true)
     backgroundMusic.play()
 }
-
-// // make a collision
-// function checkCollision(object1, object2) {
-
-// }
