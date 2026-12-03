@@ -8,17 +8,6 @@
  */
 
 "use strict";
-
-const dialogue = [
-    "This story is about five boys and a star.",
-    "The boys and the star made a promise.",
-    "They promised to meet again even if they separated.",
-    "The boys separated over time, and the star fell asleep.",
-    "Several years passed, the boys had lost each other.",
-    "When they met again, the star woke up.",
-    "Now we can be happy again."
-];
-
 let visible = false
 
 // yeonjun sprites
@@ -73,8 +62,6 @@ const columns = 22;
 const backgroundColour = "#203244";
 
 let backgroundMusic = undefined
-
-
 
 
 // the player
@@ -144,8 +131,32 @@ const star = {
     visible: false,
 }
 
+// text for after the star is found
+const dialogue = [
+    "This story is about five boys and a star.",
+    "The boys and the star made a promise.",
+    "They promised to meet again even if they separated.",
+    "The boys separated over time, and the star fell asleep.",
+    "Several years passed, the boys had lost each other.",
+    "When they met again, the star woke up.",
+    "Now we can be happy again."
+];
+
+let lyricsIndex = 0;
+
+// dialog box
+let box = {
+    x: 32 * 11,
+    y: 32 * 11,
+    width: 32 * 10,
+    height: 32 * 5,
+    padding: 20,
+    fontSize: 18,
+}
+
 
 // adding a party system!
+
 const party = [yeonjun]
 
 // add sound
