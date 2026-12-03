@@ -146,9 +146,9 @@ let dialogIndex = 0;
 
 // dialog box
 let box = {
-    x: 32 * 11,
+    x: 32 * 3,
     y: 32 * 11,
-    width: 32 * 10,
+    width: 32 * 16,
     height: 32 * 5,
     padding: 20,
     fontSize: 18,
@@ -210,7 +210,7 @@ function draw() {
         push();
         noStroke();
         fill(star.fill);
-        circle(star.x, star.y, tileSize * 2);
+        circle(star.x, star.y, tileSize);
         pop();
     }
 
@@ -297,7 +297,7 @@ function draw() {
 
     // overlap time!
 
-    const overlap = dist((yeonjun.x, yeonjun.y, star.x, star.y) === 0);
+    const overlap = dist(yeonjun.x, yeonjun.y, star.x, star.y) === 0;
     if (overlap) {
         showDialog();
 
