@@ -9,6 +9,16 @@
 
 "use strict";
 
+const dialogue = [
+    "This story is about five boys and a star.",
+    "The boys and the star made a promise.",
+    "They promised to meet again even if they separated.",
+    "The boys separated over time, and the star fell asleep.",
+    "Several years passed, the boys had lost each other.",
+    "When they met again, the star woke up.",
+    "Now we can be happy again."
+];
+
 let visible = false
 
 // yeonjun sprites
@@ -78,6 +88,7 @@ const yeonjun = {
     visible: true,
 };
 
+// taehyun
 const taehyun = {
     // position and size
     x: 32 * 5,
@@ -89,6 +100,7 @@ const taehyun = {
 
 }
 
+// beomgyu
 const beomgyu = {
     // position and size
     x: 32 * 18,
@@ -99,6 +111,7 @@ const beomgyu = {
     visible: false,
 }
 
+// huening kai
 const hueningkai = {
     //position and size
     x: 32 * 2,
@@ -109,16 +122,18 @@ const hueningkai = {
     visible: false,
 }
 
+// soobin
 const soobin = {
     // position and size
-    x: 32 * 9,
-    y: 32 * 11,
+    x: 32 * 11,
+    y: 32 * 10,
     size: tileSize,
     // colour
     fill: "#303c44",
     visible: false,
 }
 
+// the star
 const star = {
     // position and size
     x: 32 * 11,
@@ -130,7 +145,7 @@ const star = {
 }
 
 
-
+// adding a party system!
 const party = [yeonjun]
 
 // add sound
@@ -266,6 +281,14 @@ function draw() {
     }
 
 
+    // overlap time!
+
+    const d = dist(yeonjun.x, yeonjun.y, star.x, star.y);
+    if (overlap) {
+
+    }
+
+
 
 
 
@@ -320,3 +343,5 @@ function mousePressed() {
     backgroundMusic.loop(true)
     backgroundMusic.play()
 }
+
+
