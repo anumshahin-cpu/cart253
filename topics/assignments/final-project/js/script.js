@@ -313,6 +313,13 @@ function draw() {
 
 // respond to a keypress
 function keyPressed(event) {
+    // hit the spacebar to advance the dialog after you collect the star, but don't press space anytime before that!
+    if (event.key === ' ') {
+        if (dialogIndex < dialog.length - 1) {
+            dialogIndex++;
+        }
+        return false;
+    }
 
     // move the player
     //direction
@@ -352,16 +359,14 @@ function keyPressed(event) {
             partyMember.y = party[i + 1].y;
         }
     }
+
+
 }
 
 // click to play sound 
 function mousePressed() {
     backgroundMusic.loop(true)
     backgroundMusic.play()
-
-    if (dialogIndex < dialog.length - 1) {
-        dialogIndex++;
-    }
 }
 
 
