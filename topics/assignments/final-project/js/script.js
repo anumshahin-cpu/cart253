@@ -98,6 +98,7 @@ const yeonjun = {
     // position
     x: 0,
     y: 0,
+    size: tileSize,
     visible: true,
     dir: "down",
     moving: false,
@@ -106,24 +107,13 @@ const yeonjun = {
         up: undefined,
         left: undefined,
         right: undefined,
+    },
+    idle: {
+        down: undefined,
+        up: undefined,
+        left: undefined, // forgot to add the right one but it doesn't make a huge difference
     }
 };
-
-
-// restarting and trying something else out!
-
-// // player
-// let yeonjun = {
-//     // position
-//     x: 0,
-//     y: 0,
-//     sprites: {
-//         down: undefined,
-//         up: undefined,
-//         left: undefined,
-//         right: undefined,
-//     }
-// }
 
 // taehyun
 const taehyun = {
@@ -131,9 +121,20 @@ const taehyun = {
     x: 32 * 10,
     y: 32 * 4,
     size: tileSize,
-    // colour
-    fill: "#146481",
     visible: true,
+    dir: "left",
+    moving: false,
+    sprites: {
+        down: undefined,
+        up: undefined,
+        left: undefined,
+        right: undefined,
+    },
+    idle: {
+        down: undefined,
+        up: undefined,
+        left: undefined,
+    }
 
 }
 
@@ -143,9 +144,20 @@ const beomgyu = {
     x: 32 * 24,
     y: 32 * 9,
     size: tileSize,
-    // colour
-    fill: "#689ac0",
     visible: false,
+    dir: "left",
+    moving: false,
+    sprites: {
+        down: undefined,
+        up: undefined,
+        left: undefined,
+        right: undefined,
+    },
+    idle: {
+        down: undefined,
+        up: undefined,
+        left: undefined,
+    }
 }
 
 // huening kai
@@ -154,9 +166,20 @@ const hueningkai = {
     x: 32 * 2,
     y: 32 * 19,
     size: tileSize,
-    // colour
-    fill: "#d4eaf6",
     visible: false,
+    dir: "left",
+    moving: false,
+    sprites: {
+        down: undefined,
+        up: undefined,
+        left: undefined,
+        right: undefined,
+    },
+    idle: {
+        down: undefined,
+        up: undefined,
+        left: undefined,
+    }
 }
 
 // soobin
@@ -165,9 +188,20 @@ const soobin = {
     x: 32 * 16,
     y: 32 * 12,
     size: tileSize,
-    // colour
-    fill: "#303c44",
     visible: false,
+    dir: "up",
+    moving: false,
+    sprites: {
+        down: undefined,
+        up: undefined,
+        left: undefined,
+        right: undefined,
+    },
+    idle: {
+        down: undefined,
+        up: undefined,
+        left: undefined,
+    }
 }
 
 // the star
