@@ -257,24 +257,24 @@ function draw() {
     }
 
     // yeonjun
-    image(yeonjun.sprites, tileSize, settings.yeonjunW, settings.yeonjunH, yeonjun.x, yeonjun.y);
+    image(yeonjun.sprites, yeonjun.x, yeonjun.y, tileSize, settings.yeonjunW, settings.yeonjunH);
 
     // taehyun
-    image(taehyun.sprites, tileSize, settings.taehyunW, settings.taehyunH, taehyun.x, taehyun.y);
+    image(taehyun.sprites, taehyun.x, taehyun.y, tileSize, settings.taehyunW, settings.taehyunH);
 
     // beomgyu
     if (beomgyu.visible) {
-        image(beomgyu.sprites, tileSize, settings.beomgyuW, settings.beomgyuH, beomgyu.x, beomgyu.y);
+        image(beomgyu.sprites, beomgyu.x, beomgyu.y, tileSize, settings.beomgyuW, settings.beomgyuH);
     }
 
     // huening kai
     if (hueningkai.visible) {
-        image(hueningkai.sprites, tileSize, settings.hueningkaiW, settings.hueningkaiH, hueningkai.x, hueningkai.y);
+        image(hueningkai.sprites, hueningkai.x, hueningkai.y, tileSize, settings.hueningkaiW, settings.hueningkaiH);
     }
 
     // soobin
     if (soobin.visible) {
-        image(soobin.sprites, tileSize, settings.soobinW, settings.soobinH, soobin.x, soobin.y);
+        image(soobin.sprites, soobin.x, soobin.y, tileSize, settings.soobinW, settings.soobinH);
     }
 
 
@@ -306,18 +306,6 @@ function draw() {
 
     }
 
-    // animation frame count 
-
-    animation.timer++;
-    if (animation.timer >= animation.framesPerStep) {
-        animation.timer = 0;
-        animation.current++;
-        if (animation.current >= animation.frameCount) {
-            animation.current = 0;
-        }
-    }
-
-
 
 
 
@@ -325,7 +313,7 @@ function draw() {
 }
 
 function isLoaded(img) {
-    return img !== null && img !== undefned && img.width > 1;
+    return img !== null && img !== undefined && img.width > 1;
 }
 
 // respond to a keypress
@@ -380,6 +368,52 @@ function keyPressed(event) {
     }
 
 
+}
+function updateAnimation() {
+
+    // updating all the members' animation
+    if (!yeonjun.moving) {
+        animation.current = 0;
+        animation.timer = 0;
+
+        return;
+    }
+
+    if (!taehyun.moving) {
+        animation.current = 0;
+        animation.timer = 0;
+
+        return;
+    }
+
+    if (!beomgyu.moving) {
+        animation.current = 0;
+        animation.timer = 0;
+
+        return;
+    }
+
+    if (!hueningkai.moving) {
+        animation.current = 0;
+        animation.timer = 0;
+
+        return;
+    }
+
+    if (!soobin.moving) {
+        animation.current = 0;
+        animation.timer = 0;
+
+        return;
+    }
+
+    animation.timer++;
+
+    if (animation.timer >= animation.framesPerStep) {
+        animation.timer = 0;
+
+        animation.current = (animation.current + 1) % animation.frameCount;
+    }
 }
 
 // click to play sound 
