@@ -33,6 +33,10 @@ let animation = {
     // have to make them all the same so we're going bigger i guess
     frameW: 32,
     frameH: 30,
+    frameCount: 9,
+    framesPerStep: 10,
+    current: 0,
+    timer: 0,
 
 }
 // yeonjun sprites
@@ -91,14 +95,13 @@ let backgroundMusic = undefined
 
 // the player
 const yeonjun = {
-    // position and size
+    // position
     x: 0,
     y: 0,
-    size: tileSize,
     visible: true,
     dir: "down",
     moving: false,
-    sheets: {
+    sprites: {
         down: undefined,
         up: undefined,
         left: undefined,
@@ -213,12 +216,12 @@ async function preload() {
     star.image = loadImage("assets/images/star.png")
 
 
-    // // loading spritesheets
-    // yeonjunSpriteSheet = await loadImage("./assets/images/yj-spritesheet.png");
-    // taehyunSpriteSheet = await loadImage("./assets/images/th-spritesheet.png");
-    // beomgyuSpriteSheet = await loadImage("./assets/images/bg-spritesheet.png");
-    // hueningkaiSpriteSheet = await loadImage("./assets/images/hnk-spritesheet.png");
-    // soobinSpriteSheet = await loadImage("./assets/images/sb-spritesheet.png");
+    // loading spritesheets
+    yeonjun.sprites = await loadImage("./assets/images/yj-spritesheet.png");
+    taehyun.sprites = await loadImage("./assets/images/th-spritesheet.png");
+    beomgyu.sprites = await loadImage("./assets/images/bg-spritesheet.png");
+    hueningkai.sprites = await loadImage("./assets/images/hnk-spritesheet.png");
+    soobin.sprites = await loadImage("./assets/images/sb-spritesheet.png");
 
     // loading the star
     star.image = await loadImage("assets/images/star.png");
@@ -235,6 +238,8 @@ async function setup() {
 
     // preventing my pixel art from dying i guess
     noSmooth();
+
+
 
 
 }
