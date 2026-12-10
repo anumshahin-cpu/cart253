@@ -139,8 +139,8 @@ const soobin = {
 // the star
 const star = {
     // position and size
-    x: 32 * 10,
-    y: 32 * 2,
+    x: 32 * 16,
+    y: 32 * 23,
     size: tileSize,
     //putting in the image
     image: undefined,
@@ -179,17 +179,19 @@ const party = [yeonjun]
 // add sound
 async function preload() {
     backgroundMusic = await loadSound("./assets/sounds/song-of-the-stars.wav");
+
+    // loading star 
     star.image = loadImage("assets/images/star.png")
 
-    // // loading spritesheets
-    // yeonjunSpriteSheet = await loadImage("./assets/images/yeonjun-spritesheet.png");
-    // taehyunSpriteSheet = await loadImage("./assets/images/taehyun-spritesheet.png");
-    // beomgyuSpriteSheet = await loadImage("./assets/images/beomgyu-spritesheet.png");
-    // hueningkaiSpriteSheet = await loadImage("./assets/images/hueningkai-spritesheet.png");
-    // soobinSpriteSheet = await loadImage("./assets/images/soobin-spritesheet.png");
 
-    // loading the star
-    star.image = await loadImage("assets/images/star.png");
+    // // loading spritesheets
+    // yeonjunSpriteSheet = await loadImage("./assets/images/yj-spritesheet.png");
+    // taehyunSpriteSheet = await loadImage("./assets/images/th-spritesheet.png");
+    // beomgyuSpriteSheet = await loadImage("./assets/images/bg-spritesheet.png");
+    // hueningkaiSpriteSheet = await loadImage("./assets/images/hnk-spritesheet.png");
+    // soobinSpriteSheet = await loadImage("./assets/images/sb-spritesheet.png");
+
+
 }
 
 /**
@@ -199,6 +201,9 @@ async function setup() {
     createCanvas(tileSize * columns, tileSize * rows);
     // play sound
     await preload();
+
+    // preventing my pixel art from dying i guess
+    noSmooth();
 
 
 }
