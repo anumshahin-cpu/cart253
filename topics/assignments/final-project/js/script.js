@@ -13,7 +13,7 @@ let visible = false
 // sprite hitbox and walk speed yahoo
 let settings = {
     scale: 2,
-    walkSpeed: 1,
+    walkSpeed: 2,
     yeonjunW: 22,
     yeonjunH: 29,
     hueningkaiW: 30,
@@ -62,18 +62,19 @@ const yeonjun = {
     size: tileSize,
     visible: true,
     dir: "down",
+    sheet: undefined,
     moving: false,
-    sprites: {
-        down: undefined,
-        up: undefined,
-        left: undefined,
-        right: undefined,
-    },
-    idle: {
-        down: undefined,
-        up: undefined,
-        left: undefined, // forgot to add the right one but it doesn't make a huge difference
-    }
+    // sprites: {
+    //     down: undefined,
+    //     up: undefined,
+    //     left: undefined,
+    //     right: undefined,
+    // },
+    // idle: {
+    //     down: undefined,
+    //     up: undefined,
+    //     left: undefined, // forgot to add the right one but it doesn't make a huge difference
+    // }
 };
 
 // taehyun
@@ -85,17 +86,18 @@ const taehyun = {
     visible: true,
     dir: "left",
     moving: false,
-    sprites: {
-        down: undefined,
-        up: undefined,
-        left: undefined,
-        right: undefined,
-    },
-    idle: {
-        down: undefined,
-        up: undefined,
-        left: undefined,
-    }
+    sheet: undefined,
+    // sprites: {
+    //     down: undefined,
+    //     up: undefined,
+    //     left: undefined,
+    //     right: undefined,
+    // },
+    // idle: {
+    //     down: undefined,
+    //     up: undefined,
+    //     left: undefined,
+    // }
 
 }
 
@@ -108,17 +110,18 @@ const beomgyu = {
     visible: false,
     dir: "left",
     moving: false,
-    sprites: {
-        down: undefined,
-        up: undefined,
-        left: undefined,
-        right: undefined,
-    },
-    idle: {
-        down: undefined,
-        up: undefined,
-        left: undefined,
-    }
+    sheet: undefined,
+    // sprites: {
+    //     down: undefined,
+    //     up: undefined,
+    //     left: undefined,
+    //     right: undefined,
+    // },
+    // idle: {
+    //     down: undefined,
+    //     up: undefined,
+    //     left: undefined,
+    // }
 }
 
 // huening kai
@@ -130,17 +133,18 @@ const hueningkai = {
     visible: false,
     dir: "left",
     moving: false,
-    sprites: {
-        down: undefined,
-        up: undefined,
-        left: undefined,
-        right: undefined,
-    },
-    idle: {
-        down: undefined,
-        up: undefined,
-        left: undefined,
-    }
+    sheet: undefined,
+    // sprites: {
+    //     down: undefined,
+    //     up: undefined,
+    //     left: undefined,
+    //     right: undefined,
+    // },
+    // idle: {
+    //     down: undefined,
+    //     up: undefined,
+    //     left: undefined,
+    // }
 }
 
 // soobin
@@ -152,17 +156,18 @@ const soobin = {
     visible: false,
     dir: "up",
     moving: false,
-    sprites: {
-        down: undefined,
-        up: undefined,
-        left: undefined,
-        right: undefined,
-    },
-    idle: {
-        down: undefined,
-        up: undefined,
-        left: undefined,
-    }
+    sheet: undefined,
+    // sprites: {
+    //     down: undefined,
+    //     up: undefined,
+    //     left: undefined,
+    //     right: undefined,
+    // },
+    // idle: {
+    //     down: undefined,
+    //     up: undefined,
+    //     left: undefined,
+    // }
 }
 
 // the star
@@ -301,6 +306,17 @@ function draw() {
 
     }
 
+    // animation frame count 
+
+    animation.timer++;
+    if (animation.timer >= animation.framesPerStep) {
+        animation.timer = 0;
+        animation.current++;
+        if (animation.current >= animation.frameCount) {
+            animation.current = 0;
+        }
+    }
+
 
 
 
@@ -308,6 +324,9 @@ function draw() {
 
 }
 
+function isLoaded(img) {
+    return img !== null && img !== undefned && img.width > 1;
+}
 
 // respond to a keypress
 function keyPressed(event) {
@@ -325,6 +344,8 @@ function keyPressed(event) {
         x: 0,
         y: 0
     };
+
+
     if (event.key === RIGHT_ARROW) {
         move.x = tileSize;
     }
