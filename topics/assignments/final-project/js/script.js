@@ -10,6 +10,31 @@
 "use strict";
 let visible = false
 
+// sprite hitbox and walk speed yahoo
+let settings = {
+    scale: 2,
+    walkSpeed: 1,
+    yeonjunW: 22,
+    yeonjunH: 29,
+    hueningkaiW: 30,
+    hueningkaiH: 27,
+    soobinW: 18,
+    soobinH: 29,
+    taehyunW: 15,
+    taehyunH: 26,
+    beomgyuW: 20,
+    beomgyuH: 26,
+}
+
+// animation time
+
+let animation = {
+    // sprite size
+    // have to make them all the same so we're going bigger i guess
+    frameW: 32,
+    frameH: 30,
+
+}
 // yeonjun sprites
 // let yeonjunSpriteSheet;
 // let yeonjunSprites = [];
@@ -70,9 +95,15 @@ const yeonjun = {
     x: 0,
     y: 0,
     size: tileSize,
-    // colour 
-    fill: "#cbe0f3",
     visible: true,
+    dir: "down",
+    moving: false,
+    sheets: {
+        down: undefined,
+        up: undefined,
+        left: undefined,
+        right: undefined,
+    }
 };
 
 
@@ -179,8 +210,6 @@ const party = [yeonjun]
 // add sound
 async function preload() {
     backgroundMusic = await loadSound("./assets/sounds/song-of-the-stars.wav");
-
-    // loading star 
     star.image = loadImage("assets/images/star.png")
 
 
@@ -191,6 +220,8 @@ async function preload() {
     // hueningkaiSpriteSheet = await loadImage("./assets/images/hnk-spritesheet.png");
     // soobinSpriteSheet = await loadImage("./assets/images/sb-spritesheet.png");
 
+    // loading the star
+    star.image = await loadImage("assets/images/star.png");
 
 }
 
