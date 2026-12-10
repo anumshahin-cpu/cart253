@@ -247,18 +247,6 @@ const party = [yeonjun]
 // add sound
 async function preload() {
     backgroundMusic = await loadSound("./assets/sounds/song-of-the-stars.wav");
-    star.image = loadImage("assets/images/star.png")
-
-
-    // loading spritesheets
-    yeonjun.sprites = await loadImage("./assets/images/yj-spritesheet.png");
-    taehyun.sprites = await loadImage("./assets/images/th-spritesheet.png");
-    beomgyu.sprites = await loadImage("./assets/images/bg-spritesheet.png");
-    hueningkai.sprites = await loadImage("./assets/images/hnk-spritesheet.png");
-    soobin.sprites = await loadImage("./assets/images/sb-spritesheet.png");
-
-    // loading the star
-    star.image = await loadImage("assets/images/star.png");
 
 }
 
@@ -272,6 +260,18 @@ async function setup() {
 
     // preventing my pixel art from dying i guess
     noSmooth();
+    star.image = loadImage("assets/images/star.png")
+
+
+    // loading spritesheets
+    yeonjun.sprites = await loadImage("./assets/images/yj-spritesheet.png");
+    taehyun.sprites = await loadImage("./assets/images/th-spritesheet.png");
+    beomgyu.sprites = await loadImage("./assets/images/bg-spritesheet.png");
+    hueningkai.sprites = await loadImage("./assets/images/hnk-spritesheet.png");
+    soobin.sprites = await loadImage("./assets/images/sb-spritesheet.png");
+
+    // loading the star
+    star.image = await loadImage("assets/images/star.png");
 
 
 
@@ -291,44 +291,24 @@ function draw() {
     }
 
     // yeonjun
-    push();
-    noStroke();
-    fill(yeonjun.fill);
-    rect(yeonjun.x, yeonjun.y, tileSize);
-    pop();
+    image(yeonjun.sprites, tileSize);
 
     // taehyun
-    push();
-    noStroke();
-    fill(taehyun.fill);
-    rect(taehyun.x, taehyun.y, tileSize);
-    pop();
+    image(taehyun.sprites, tileSize);
 
     // beomgyu
     if (beomgyu.visible) {
-        push();
-        noStroke();
-        fill(beomgyu.fill);
-        rect(beomgyu.x, beomgyu.y, tileSize);
-        pop();
+        image(beomgyu.sprites, tileSize);
     }
 
     // huening kai
     if (hueningkai.visible) {
-        push();
-        noStroke();
-        fill(hueningkai.fill);
-        rect(hueningkai.x, hueningkai.y, tileSize);
-        pop();
+        image(hueningkai.sprites, tileSize);
     }
 
     // soobin
     if (soobin.visible) {
-        push();
-        noStroke();
-        fill(soobin.fill);
-        rect(soobin.x, soobin.y, tileSize);
-        pop();
+        image(soobin.sprites, tileSize);
     }
 
 
