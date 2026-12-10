@@ -11,44 +11,44 @@
 let visible = false
 
 // yeonjun sprites
-let yeonjunSpriteSheet;
-let yeonjunSprites = [];
+// let yeonjunSpriteSheet;
+// let yeonjunSprites = [];
 
-// taehyun sprites
-let taehyunSpriteSheet;
-let taehyunSprites = [];
+// // taehyun sprites
+// let taehyunSpriteSheet;
+// let taehyunSprites = [];
 
-// beomgyu sprites
-let beomgyuSpriteSheet;
-let beomgyuSprites = [];
+// // beomgyu sprites
+// let beomgyuSpriteSheet;
+// let beomgyuSprites = [];
 
-// huening kai sprites
-let hueningkaiSpriteSheet;
-let hueningkaiSprites = [];
+// // huening kai sprites
+// let hueningkaiSpriteSheet;
+// let hueningkaiSprites = [];
 
-// soobin sprites
-let soobinSpriteSheet;
-let soobinSprites = [];
+// // soobin sprites
+// let soobinSpriteSheet;
+// let soobinSprites = [];
 
-// movement? even though i already have it?
-let directionYJ = 0;
-let stepYJ = 0;
+// // movement? even though i already have it?
+// let directionYJ = 0;
+// let stepYJ = 0;
 
-let directionTH = 0;
-let stepTH = 0;
+// let directionTH = 0;
+// let stepTH = 0;
 
-let directionBG = 0;
-let stepBG = 0;
+// let directionBG = 0;
+// let stepBG = 0;
 
-let directionHNK = 0;
-let stepHNK = 0;
+// let directionHNK = 0;
+// let stepHNK = 0;
 
-let directionSB = 0;
-let stepSB = 0;
+// let directionSB = 0;
+// let stepSB = 0;
 
-// let x1, y1;
-let speed = 2;
-let frameDelay = 6;
+// // let x1, y1;
+// let speed = 2;
+// let frameDelay = 6;
 
 
 // tile size to determine how movement works
@@ -56,8 +56,8 @@ let frameDelay = 6;
 const tileSize = 32;
 
 // world dimensions
-const rows = 22;
-const columns = 22;
+const rows = 24.7;
+const columns = 32;
 
 const backgroundColour = "#203244";
 
@@ -75,10 +75,26 @@ const yeonjun = {
     visible: true,
 };
 
+
+// restarting and trying something else out!
+
+// // player
+// let yeonjun = {
+//     // position
+//     x: 0,
+//     y: 0,
+//     sprites: {
+//         down: undefined,
+//         up: undefined,
+//         left: undefined,
+//         right: undefined,
+//     }
+// }
+
 // taehyun
 const taehyun = {
     // position and size
-    x: 32 * 5,
+    x: 32 * 10,
     y: 32 * 4,
     size: tileSize,
     // colour
@@ -90,7 +106,7 @@ const taehyun = {
 // beomgyu
 const beomgyu = {
     // position and size
-    x: 32 * 18,
+    x: 32 * 24,
     y: 32 * 9,
     size: tileSize,
     // colour
@@ -102,7 +118,7 @@ const beomgyu = {
 const hueningkai = {
     //position and size
     x: 32 * 2,
-    y: 32 * 15,
+    y: 32 * 19,
     size: tileSize,
     // colour
     fill: "#d4eaf6",
@@ -112,8 +128,8 @@ const hueningkai = {
 // soobin
 const soobin = {
     // position and size
-    x: 32 * 11,
-    y: 32 * 10,
+    x: 32 * 16,
+    y: 32 * 12,
     size: tileSize,
     // colour
     fill: "#303c44",
@@ -123,8 +139,8 @@ const soobin = {
 // the star
 const star = {
     // position and size
-    x: 32 * 11,
-    y: 32 * 20,
+    x: 32 * 16,
+    y: 32 * 23,
     size: tileSize,
     //colour
     fill: "#f8e72e",
@@ -148,8 +164,8 @@ let dialogIndex = 0;
 let box = {
     x: 32 * 0,
     y: 32 * 0,
-    width: 32 * 22,
-    height: 32 * 22,
+    width: 32 * 32,
+    height: 32 * 24.7,
     padding: 20,
     fontSize: 18,
     background: "#000000",
@@ -164,12 +180,12 @@ const party = [yeonjun]
 async function preload() {
     backgroundMusic = await loadSound("./assets/sounds/song-of-the-stars.wav");
 
-    // loading spritesheets
-    yeonjunSpriteSheet = await loadImage("./assets/images/yeonjun-spritesheet.png");
-    taehyunSpriteSheet = await loadImage("./assets/images/taehyun-spritesheet.png");
-    beomgyuSpriteSheet = await loadImage("./assets/images/beomgyu-spritesheet.png");
-    hueningkaiSpriteSheet = await loadImage("./assets/images/hueningkai-spritesheet.png");
-    soobinSpriteSheet = await loadImage("./assets/images/soobin-spritesheet.png");
+    // // loading spritesheets
+    // yeonjunSpriteSheet = await loadImage("./assets/images/yeonjun-spritesheet.png");
+    // taehyunSpriteSheet = await loadImage("./assets/images/taehyun-spritesheet.png");
+    // beomgyuSpriteSheet = await loadImage("./assets/images/beomgyu-spritesheet.png");
+    // hueningkaiSpriteSheet = await loadImage("./assets/images/hueningkai-spritesheet.png");
+    // soobinSpriteSheet = await loadImage("./assets/images/soobin-spritesheet.png");
 }
 
 /**
@@ -181,21 +197,6 @@ async function setup() {
     await preload();
 
 
-
-    // experimenting with yeonjun first
-    let w = int(yeonjunSpriteSheet.width / 10); //sprite width
-    let h = int(yeonjunSpriteSheet.height / 2); // sprite height
-
-    for (let j = 0; j < 2; j++) {
-        yeonjunSprites[j] = [];
-        for (let i = 0; i < 5; i++) {
-            yeonjunSprites[j][i] = yeonjunSpriteSheet.get(i * w, j * h, w, h);
-        }
-    }
-
-
-    // imageMode(CENTER);
-
 }
 
 /**
@@ -204,7 +205,7 @@ async function setup() {
 function draw() {
     background(backgroundColour);
 
-    // the star
+    //the star
 
     if (star.visible) {
         push();
@@ -254,25 +255,6 @@ function draw() {
         rect(soobin.x, soobin.y, tileSize);
         pop();
     }
-
-
-
-    // // drawing yeonjun again but with sprites this time hopefully probably please work
-
-    // if (directionYJ >= 0 && directionYJ <= 3) {
-    //     rows = directionYJ;
-    //     columns = stepYJ % 2;
-    // } else if (directionYJ >= 4 && directionYJ <= 5) {
-    //     rows = directionYJ - 1;
-    //     columns = 3 + (stepYJ % 3);
-    // }
-
-    // image(yeonjunSprites[rows][columns], yeonjun.x, yeonjun.y);
-
-    // if (frameCount % frameDelay === 0) {
-    //     stepYJ = (stepYJ + 1) % 3;
-    // }
-
 
 
 
