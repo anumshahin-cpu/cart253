@@ -291,24 +291,24 @@ function draw() {
     }
 
     // yeonjun
-    image(yeonjun.sprites, tileSize);
+    image(yeonjun.sprites, tileSize, settings.yeonjunW, settings.yeonjunH);
 
     // taehyun
-    image(taehyun.sprites, tileSize);
+    image(taehyun.sprites, tileSize, settings.taehyunW, settings.taehyunH);
 
     // beomgyu
     if (beomgyu.visible) {
-        image(beomgyu.sprites, tileSize);
+        image(beomgyu.sprites, tileSize, settings.beomgyuW, settings.beomgyuH);
     }
 
     // huening kai
     if (hueningkai.visible) {
-        image(hueningkai.sprites, tileSize);
+        image(hueningkai.sprites, tileSize, settings.hueningkaiW, settings.hueningkaiH);
     }
 
     // soobin
     if (soobin.visible) {
-        image(soobin.sprites, tileSize);
+        image(soobin.sprites, tileSize, settings.soobinW, settings.soobinH);
     }
 
 
