@@ -39,45 +39,6 @@ let animation = {
     timer: 0,
 
 }
-// yeonjun sprites
-// let yeonjunSpriteSheet;
-// let yeonjunSprites = [];
-
-// // taehyun sprites
-// let taehyunSpriteSheet;
-// let taehyunSprites = [];
-
-// // beomgyu sprites
-// let beomgyuSpriteSheet;
-// let beomgyuSprites = [];
-
-// // huening kai sprites
-// let hueningkaiSpriteSheet;
-// let hueningkaiSprites = [];
-
-// // soobin sprites
-// let soobinSpriteSheet;
-// let soobinSprites = [];
-
-// // movement? even though i already have it?
-// let directionYJ = 0;
-// let stepYJ = 0;
-
-// let directionTH = 0;
-// let stepTH = 0;
-
-// let directionBG = 0;
-// let stepBG = 0;
-
-// let directionHNK = 0;
-// let stepHNK = 0;
-
-// let directionSB = 0;
-// let stepSB = 0;
-
-// // let x1, y1;
-// let speed = 2;
-// let frameDelay = 6;
 
 
 // tile size to determine how movement works
@@ -291,24 +252,24 @@ function draw() {
     }
 
     // yeonjun
-    image(yeonjun.sprites, tileSize, settings.yeonjunW, settings.yeonjunH);
+    image(yeonjun.sprites, tileSize, settings.yeonjunW, settings.yeonjunH, yeonjun.x, yeonjun.y);
 
     // taehyun
-    image(taehyun.sprites, tileSize, settings.taehyunW, settings.taehyunH);
+    image(taehyun.sprites, tileSize, settings.taehyunW, settings.taehyunH, taehyun.x, taehyun.y);
 
     // beomgyu
     if (beomgyu.visible) {
-        image(beomgyu.sprites, tileSize, settings.beomgyuW, settings.beomgyuH);
+        image(beomgyu.sprites, tileSize, settings.beomgyuW, settings.beomgyuH, beomgyu.x, beomgyu.y);
     }
 
     // huening kai
     if (hueningkai.visible) {
-        image(hueningkai.sprites, tileSize, settings.hueningkaiW, settings.hueningkaiH);
+        image(hueningkai.sprites, tileSize, settings.hueningkaiW, settings.hueningkaiH, hueningkai.x, hueningkai.y);
     }
 
     // soobin
     if (soobin.visible) {
-        image(soobin.sprites, tileSize, settings.soobinW, settings.soobinH);
+        image(soobin.sprites, tileSize, settings.soobinW, settings.soobinH, soobin.x, soobin.y);
     }
 
 
