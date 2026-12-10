@@ -139,12 +139,12 @@ const soobin = {
 // the star
 const star = {
     // position and size
-    x: 32 * 16,
-    y: 32 * 23,
+    x: 32 * 10,
+    y: 32 * 2,
     size: tileSize,
-    //colour
-    fill: "#f8e72e",
-    visible: false,
+    //putting in the image
+    image: undefined,
+    visible: true,
 }
 
 // text for after the star is found
@@ -179,6 +179,7 @@ const party = [yeonjun]
 // add sound
 async function preload() {
     backgroundMusic = await loadSound("./assets/sounds/song-of-the-stars.wav");
+    star.image = loadImage("assets/images/star.png")
 
     // // loading spritesheets
     // yeonjunSpriteSheet = await loadImage("./assets/images/yeonjun-spritesheet.png");
@@ -186,6 +187,9 @@ async function preload() {
     // beomgyuSpriteSheet = await loadImage("./assets/images/beomgyu-spritesheet.png");
     // hueningkaiSpriteSheet = await loadImage("./assets/images/hueningkai-spritesheet.png");
     // soobinSpriteSheet = await loadImage("./assets/images/soobin-spritesheet.png");
+
+    // loading the star
+    star.image = await loadImage("assets/images/star.png");
 }
 
 /**
@@ -208,11 +212,7 @@ function draw() {
     //the star
 
     if (star.visible) {
-        push();
-        noStroke();
-        fill(star.fill);
-        rect(star.x, star.y, tileSize);
-        pop();
+        image(star.image, star.x, star.y, tileSize);
     }
 
     // yeonjun
