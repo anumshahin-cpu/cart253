@@ -10,36 +10,6 @@
 "use strict";
 let visible = false
 
-// sprite hitbox and walk speed yahoo
-let settings = {
-    scale: 2,
-    walkSpeed: 2,
-    yeonjunW: 22,
-    yeonjunH: 29,
-    hueningkaiW: 30,
-    hueningkaiH: 27,
-    soobinW: 18,
-    soobinH: 29,
-    taehyunW: 15,
-    taehyunH: 26,
-    beomgyuW: 20,
-    beomgyuH: 26,
-}
-
-// animation time
-
-let animation = {
-    // sprite size
-    // have to make them all the same so we're going bigger i guess
-    frameW: 32,
-    frameH: 30,
-    frameCount: 9,
-    framesPerStep: 10,
-    current: 0,
-    timer: 0,
-
-}
-
 
 // tile size to determine how movement works
 
@@ -56,25 +26,14 @@ let backgroundMusic = undefined
 
 // the player
 const yeonjun = {
-    // position
+    // position and size
     x: 0,
     y: 0,
     size: tileSize,
+    // colour 
+    fill: "#cbe0f3",
     visible: true,
-    dir: "down",
-    sheet: undefined,
-    moving: false,
-    // sprites: {
-    //     down: undefined,
-    //     up: undefined,
-    //     left: undefined,
-    //     right: undefined,
-    // },
-    // idle: {
-    //     down: undefined,
-    //     up: undefined,
-    //     left: undefined, // forgot to add the right one but it doesn't make a huge difference
-    // }
+
 };
 
 // taehyun
@@ -83,22 +42,9 @@ const taehyun = {
     x: 32 * 10,
     y: 32 * 4,
     size: tileSize,
+    // colour
+    fill: "#146481",
     visible: true,
-    dir: "left",
-    moving: false,
-    sheet: undefined,
-    // sprites: {
-    //     down: undefined,
-    //     up: undefined,
-    //     left: undefined,
-    //     right: undefined,
-    // },
-    // idle: {
-    //     down: undefined,
-    //     up: undefined,
-    //     left: undefined,
-    // }
-
 }
 
 // beomgyu
@@ -107,21 +53,9 @@ const beomgyu = {
     x: 32 * 24,
     y: 32 * 9,
     size: tileSize,
+    // colour
+    fill: "#689ac0",
     visible: false,
-    dir: "left",
-    moving: false,
-    sheet: undefined,
-    // sprites: {
-    //     down: undefined,
-    //     up: undefined,
-    //     left: undefined,
-    //     right: undefined,
-    // },
-    // idle: {
-    //     down: undefined,
-    //     up: undefined,
-    //     left: undefined,
-    // }
 }
 
 // huening kai
@@ -130,21 +64,9 @@ const hueningkai = {
     x: 32 * 2,
     y: 32 * 19,
     size: tileSize,
+    // colour
+    fill: "#d4eaf6",
     visible: false,
-    dir: "left",
-    moving: false,
-    sheet: undefined,
-    // sprites: {
-    //     down: undefined,
-    //     up: undefined,
-    //     left: undefined,
-    //     right: undefined,
-    // },
-    // idle: {
-    //     down: undefined,
-    //     up: undefined,
-    //     left: undefined,
-    // }
 }
 
 // soobin
@@ -153,21 +75,9 @@ const soobin = {
     x: 32 * 16,
     y: 32 * 12,
     size: tileSize,
+    // colour
+    fill: "#465965",
     visible: false,
-    dir: "up",
-    moving: false,
-    sheet: undefined,
-    // sprites: {
-    //     down: undefined,
-    //     up: undefined,
-    //     left: undefined,
-    //     right: undefined,
-    // },
-    // idle: {
-    //     down: undefined,
-    //     up: undefined,
-    //     left: undefined,
-    // }
 }
 
 // the star
@@ -178,7 +88,7 @@ const star = {
     size: tileSize,
     //putting in the image
     image: undefined,
-    visible: true,
+    visible: false,
 }
 
 // text for after the star is found
@@ -224,17 +134,11 @@ async function setup() {
     // play sound
     await preload();
 
-    // preventing my pixel art from dying i guess
+    // preventing my pixel art from dying i guess and by pixel art i mean only the star because
+    // i'm too dumb to figure out how to animate the sprites lol. 
     noSmooth();
     star.image = loadImage("assets/images/star.png")
 
-
-    // loading spritesheets
-    yeonjun.sheet = await loadImage("./assets/images/yj-spritesheet.png");
-    taehyun.sheet = await loadImage("./assets/images/th-spritesheet.png");
-    beomgyu.sheet = await loadImage("./assets/images/bg-spritesheet.png");
-    hueningkai.sheet = await loadImage("./assets/images/hnk-spritesheet.png");
-    soobin.sheet = await loadImage("./assets/images/sb-spritesheet.png");
 
     // loading the star
     star.image = await loadImage("assets/images/star.png");
@@ -257,26 +161,45 @@ function draw() {
     }
 
     // yeonjun
-    image(yeonjun.sheet, yeonjun.x, yeonjun.y, tileSize, settings.yeonjunW, settings.yeonjunH);
+    push();
+    noStroke();
+    fill(yeonjun.fill);
+    rect(yeonjun.x, yeonjun.y, tileSize);
+    pop();
 
     // taehyun
-    image(taehyun.sheet, taehyun.x, taehyun.y, tileSize, settings.taehyunW, settings.taehyunH);
+    push();
+    noStroke();
+    fill(taehyun.fill);
+    rect(taehyun.x, taehyun.y, tileSize);
+    pop();
 
     // beomgyu
     if (beomgyu.visible) {
-        image(beomgyu.sheet, beomgyu.x, beomgyu.y, tileSize, settings.beomgyuW, settings.beomgyuH);
+        push();
+        noStroke();
+        fill(beomgyu.fill);
+        rect(beomgyu.x, beomgyu.y, tileSize);
+        pop();
     }
 
     // huening kai
     if (hueningkai.visible) {
-        image(hueningkai.sheet, hueningkai.x, hueningkai.y, tileSize, settings.hueningkaiW, settings.hueningkaiH);
+        push();
+        noStroke();
+        fill(hueningkai.fill);
+        rect(hueningkai.x, hueningkai.y, tileSize);
+        pop();
     }
 
     // soobin
     if (soobin.visible) {
-        image(soobin.sheet, soobin.x, soobin.y, tileSize, settings.soobinW, settings.soobinH);
+        push();
+        noStroke();
+        fill(soobin.fill);
+        rect(soobin.x, soobin.y, tileSize);
+        pop();
     }
-
 
 
     // add members to your party!
@@ -305,15 +228,6 @@ function draw() {
         showDialog();
 
     }
-
-
-
-
-
-}
-
-function isLoaded(img) {
-    return img !== null && img !== undefined && img.width > 1;
 }
 
 // respond to a keypress
@@ -368,52 +282,6 @@ function keyPressed(event) {
     }
 
 
-}
-function updateAnimation() {
-
-    // updating all the members' animation
-    if (!yeonjun.moving) {
-        animation.current = 0;
-        animation.timer = 0;
-
-        return;
-    }
-
-    if (!taehyun.moving) {
-        animation.current = 0;
-        animation.timer = 0;
-
-        return;
-    }
-
-    if (!beomgyu.moving) {
-        animation.current = 0;
-        animation.timer = 0;
-
-        return;
-    }
-
-    if (!hueningkai.moving) {
-        animation.current = 0;
-        animation.timer = 0;
-
-        return;
-    }
-
-    if (!soobin.moving) {
-        animation.current = 0;
-        animation.timer = 0;
-
-        return;
-    }
-
-    animation.timer++;
-
-    if (animation.timer >= animation.framesPerStep) {
-        animation.timer = 0;
-
-        animation.current = (animation.current + 1) % animation.frameCount;
-    }
 }
 
 // click to play sound 
