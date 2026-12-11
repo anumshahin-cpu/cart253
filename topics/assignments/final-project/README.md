@@ -10,6 +10,9 @@ A game where you find your fellow square friends and collect the star you've bee
 
 Click the mouse to hear the song, and press the spacebar to advance the text (when you get there!)
 
+![image](./assets/images/screenshot%20of%20final%20prototype.png)
+![image](./assets/images/story%20in%20final%20prototype.png)
+
 ## Attribution
 
 > - This project uses [p5.js](https://p5js.org).
