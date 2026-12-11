@@ -6,7 +6,9 @@ Anum Shahin
 
 ## Description
 
-A game where you find your fellow square friends and collect the star you've been missing since your youth. 
+A game where you find your fellow square friends and collect the star you've been missing since your youth.
+
+Click the mouse to hear the song, and press the spacebar to advance the text (when you get there!)
 
 ## Attribution
 
