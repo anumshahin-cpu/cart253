@@ -118,3 +118,13 @@ Welcome! This website is to showcase the prototypes and upload the works that de
 
 [website!](https://anumshahin-cpu.github.io/cart253/topics/assignments/arrays-prototype-3/)
 [code!](https://github.com/anumshahin-cpu/cart253/blob/main/topics/assignments/arrays-prototype-3/js/script.js)
+
+## Final Project
+
+journal for final project is in the general journal!
+
+### Song of the Stars
+![image](./images/screenshot%20of%20final%20prototype.png)
+
+[website!](https://anumshahin-cpu.github.io/cart253/topics/assignments/final-project/)
+[code!](https://github.com/anumshahin-cpu/cart253/blob/main/topics/assignments/final-project/js/script.js)
