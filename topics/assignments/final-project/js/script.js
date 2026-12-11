@@ -230,11 +230,11 @@ async function setup() {
 
 
     // loading spritesheets
-    yeonjun.sprites = await loadImage("./assets/images/yj-spritesheet.png");
-    taehyun.sprites = await loadImage("./assets/images/th-spritesheet.png");
-    beomgyu.sprites = await loadImage("./assets/images/bg-spritesheet.png");
-    hueningkai.sprites = await loadImage("./assets/images/hnk-spritesheet.png");
-    soobin.sprites = await loadImage("./assets/images/sb-spritesheet.png");
+    yeonjun.sheet = await loadImage("./assets/images/yj-spritesheet.png");
+    taehyun.sheet = await loadImage("./assets/images/th-spritesheet.png");
+    beomgyu.sheet = await loadImage("./assets/images/bg-spritesheet.png");
+    hueningkai.sheet = await loadImage("./assets/images/hnk-spritesheet.png");
+    soobin.sheet = await loadImage("./assets/images/sb-spritesheet.png");
 
     // loading the star
     star.image = await loadImage("assets/images/star.png");
@@ -257,24 +257,24 @@ function draw() {
     }
 
     // yeonjun
-    image(yeonjun.sprites, yeonjun.x, yeonjun.y, tileSize, settings.yeonjunW, settings.yeonjunH);
+    image(yeonjun.sheet, yeonjun.x, yeonjun.y, tileSize, settings.yeonjunW, settings.yeonjunH);
 
     // taehyun
-    image(taehyun.sprites, taehyun.x, taehyun.y, tileSize, settings.taehyunW, settings.taehyunH);
+    image(taehyun.sheet, taehyun.x, taehyun.y, tileSize, settings.taehyunW, settings.taehyunH);
 
     // beomgyu
     if (beomgyu.visible) {
-        image(beomgyu.sprites, beomgyu.x, beomgyu.y, tileSize, settings.beomgyuW, settings.beomgyuH);
+        image(beomgyu.sheet, beomgyu.x, beomgyu.y, tileSize, settings.beomgyuW, settings.beomgyuH);
     }
 
     // huening kai
     if (hueningkai.visible) {
-        image(hueningkai.sprites, hueningkai.x, hueningkai.y, tileSize, settings.hueningkaiW, settings.hueningkaiH);
+        image(hueningkai.sheet, hueningkai.x, hueningkai.y, tileSize, settings.hueningkaiW, settings.hueningkaiH);
     }
 
     // soobin
     if (soobin.visible) {
-        image(soobin.sprites, soobin.x, soobin.y, tileSize, settings.soobinW, settings.soobinH);
+        image(soobin.sheet, soobin.x, soobin.y, tileSize, settings.soobinW, settings.soobinH);
     }
 
 
