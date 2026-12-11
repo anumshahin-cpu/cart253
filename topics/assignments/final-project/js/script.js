@@ -142,10 +142,6 @@ async function setup() {
 
     // loading the star
     star.image = await loadImage("assets/images/star.png");
-
-
-
-
 }
 
 /**
@@ -280,8 +276,6 @@ function keyPressed(event) {
             partyMember.y = party[i + 1].y;
         }
     }
-
-
 }
 
 // click to play sound 
@@ -289,7 +283,6 @@ function mousePressed() {
     backgroundMusic.loop(true)
     backgroundMusic.play()
 }
-
 
 function showDialog() {
     // bg box
